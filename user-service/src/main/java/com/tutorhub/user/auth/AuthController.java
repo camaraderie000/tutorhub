@@ -1,6 +1,9 @@
 package com.tutorhub.user.auth;
 
+import com.tutorhub.user.auth.dto.LoginRequest;
+import com.tutorhub.user.auth.dto.RefreshRequest;
 import com.tutorhub.user.auth.dto.RegisterRequest;
+import com.tutorhub.user.auth.dto.TokenResponse;
 import com.tutorhub.user.auth.dto.UserResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -24,5 +27,15 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse register(@Valid @RequestBody RegisterRequest request) {
         return authService.register(request);
+    }
+
+    @PostMapping("/login")
+    public TokenResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
+    }
+
+    @PostMapping("/refresh")
+    public TokenResponse refresh(@Valid @RequestBody RefreshRequest request) {
+        return authService.refresh(request);
     }
 }

@@ -17,3 +17,8 @@ app:
   admin:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}
+
+jwt:
+  private-key-path: ${JWT_PRIVATE_KEY_PATH}
+  access-ttl: 15m
+  refresh-ttl: 30d
