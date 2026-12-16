@@ -24,6 +24,7 @@
 
   <modules>
     <module>user-service</module>
+    <module>tutor-service</module>
   </modules>
 
   <dependencyManagement>

@@ -16,5 +16,23 @@ services:
       timeout: 3s
       retries: 10
 
+  postgres-tutor:
+    image: postgres:16-alpine
+    container_name: tutorhub-postgres-tutor
+    environment:
+      POSTGRES_DB: tutor_db
+      POSTGRES_USER: tutorhub
+      POSTGRES_PASSWORD: tutorhub
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-tutor-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tutorhub -d tutor_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
 volumes:
   postgres-user-data:
+  postgres-tutor-data:
