@@ -25,6 +25,7 @@
   <modules>
     <module>user-service</module>
     <module>tutor-service</module>
+    <module>api-gateway</module>
   </modules>
 
   <dependencyManagement>
